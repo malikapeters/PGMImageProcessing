@@ -9,44 +9,7 @@ using namespace std;
 
 PGMimageProcessor::PGMimageProcessor(const std::string &filename)
     : imageData(nullptr), width(0), height(0), maxVal(0) {
-        ifstream ifs(filename, ios::binary);
-        if (!ifs){
-            cerr << "Failed top open file for read: " << filename << endl;
-            return;
-        }
-        string line;
-        ifs >> line >> ws;
-        if (line != "P5"){
-            cerr << "Malformed PGM file - magic is: " << line << endl;
-            return;
-        }
-        while (getline(ifs, line)){
-            //cout << line << endl;
-            if (line[0] != '#') break;
-        }
-        istringstream iss(line);
-        iss >> width >> height;
-        //cout << "width, height = (" << width << "," << height << ")\n";
-
-        if (!iss){
-            cerr << "Header not correct - unexpected image sizes found: " << line << endl;
-            return;
-        }
-        int maxChan = 0;
-        ifs >> maxChan >> ws;
-        if (maxChan != 255){
-            cerr << "Max grey level incorect - found: " << maxChan << endl;
-        }
-        // start of binary block
-
-        imageData = new unsigned char*[width * height];
-        ifs.read(reinterpret_cast<char*>(imageData), width * height);
-
-        if (!ifs){
-            cerr << "Failed to read binary block - read\n";
-        }
-
-        ifs.close();
+        readPGM(filename);
 }
 
 PGMimageProcessor::PGMimageProcessor(const PGMimageProcessor &other)
@@ -54,7 +17,12 @@ PGMimageProcessor::PGMimageProcessor(const PGMimageProcessor &other)
 }
 
 PGMimageProcessor::PGMimageProcessor(PGMimageProcessor &&other) noexcept
-{
+    : imageData(other.imageData), width(other.width), height(other.height), 
+      maxVal(other.maxVal), components(std::move(other.components)) {
+        other.imageData = nullptr;
+        other.width = 0;
+        other.height = 0;
+        other.maxVal = 0;
 }
 
 PGMimageProcessor &PGMimageProcessor::operator=(const PGMimageProcessor &other)
@@ -69,6 +37,13 @@ PGMimageProcessor &PGMimageProcessor::operator=(PGMimageProcessor &&other) noexc
 
 PGMimageProcessor::~PGMimageProcessor()
 {
+    if (imageData) {
+        for (int i=0; i<height; i++) {
+            delete[] imageData[i];
+        }
+        delete[] imageData;
+        imageData = nullptr;
+    }
 }
 
 int PGMimageProcessor::extractComponents(unsigned char threshold, int minValidSize)
@@ -106,5 +81,59 @@ void PGMimageProcessor::printComponentData(const ConnectedComponent &theComponen
 }
 
 void PGMimageProcessor::readPGM(const string & filename){
+    ifstream ifs(filename, ios::binary);
+    if (!ifs){
+        cerr << "Failed top open file for read: " << filename << endl;
+        return;
+    }
 
+    string line;
+    ifs >> line >> ws;
+    if (line != "P5"){
+        cerr << "Malformed PGM file - magic is: " << line << endl;
+        return;
+    }
+
+    // Skip comments
+    char c = ifs.peek();
+    while (c == '#') {
+        getline(ifs, line);
+        c = ifs.peek();
+    }
+    
+    // Read width and height
+    ifs >> width >> height;
+    if (!ifs) {
+        cerr << "Header not correct - unexpected image sizes found" << endl;
+        return;
+    }
+    
+    // Read maximum value
+    ifs >> maxVal >> ws;
+    if (maxVal != 255) {
+        cerr << "Max grey level incorrect - found: " << maxVal << endl;
+    }
+    
+    // Allocate memory for image data (2D array)
+    imageData = new unsigned char*[height];
+    for (int i = 0; i < height; i++) {
+        imageData[i] = new unsigned char[width];
+    }
+    
+    // Read binary data
+    for (int i = 0; i < height; i++) {
+        ifs.read(reinterpret_cast<char*>(imageData[i]), width);
+        if (!ifs) {
+            cerr << "Failed to read binary block for row " << i << endl;
+            // Clean up already allocated memory if read fails
+            for (int j = 0; j <= i; j++) {
+                delete[] imageData[j];
+            }
+            delete[] imageData;
+            imageData = nullptr;
+            return;
+        }
+    }
+    
+    ifs.close();
 }
