@@ -23,6 +23,8 @@ class PGMimageProcessor {
         PGMimageProcessor(PGMimageProcessor && other) noexcept;
         PGMimageProcessor & operator=(PGMimageProcessor && other) noexcept;
 
+        void findConnectedComponent(unsigned char **image, int x, int y, ConnectedComponent &component);
+
         /* process the input image to extract all the connected components,
         based on the supplied threshold (0...255) and excluding any components 
         of less than the minValidSize. The final number of components that
@@ -62,7 +64,7 @@ class PGMimageProcessor {
         */
         void printComponentData(const ConnectedComponent & theComponent) const;
         
-        void readPGM(const string &filename);
+        void readPGM(const string& filename);
 };
 
 #endif

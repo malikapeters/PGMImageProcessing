@@ -117,16 +117,25 @@ PGMimageProcessor& PGMimageProcessor::operator=(PGMimageProcessor &&other) noexc
 
 int PGMimageProcessor::extractComponents(unsigned char threshold, int minValidSize)
 {
+    // incomplete
     return 0;
 }
 
 int PGMimageProcessor::filterComponentsBySize(int minSize, int maxSize)
 {
-    return 0;
+    auto newEnd = std::remove_if(components.begin(), components.end(),
+        [minSize, maxSize](const auto& component) {
+            int size = component->getPixelCount();
+            return size < minSize || size > maxSize;
+        });
+    
+    components.erase(newEnd, components.end());
+    return components.size();
 }
 
 bool PGMimageProcessor::writeComponents(const std::string &outFileName)
 {
+    // incomplete
     return false;
 }
 
@@ -169,7 +178,8 @@ void PGMimageProcessor::printComponentData(const ConnectedComponent &theComponen
         ", Number of Pixels: " << theComponent.getSize() << endl;
 }
 
-void PGMimageProcessor::readPGM(const string & filename){
+void PGMimageProcessor::readPGM(const string& filename)
+{
     ifstream ifs(filename, ios::binary);
     if (!ifs){
         cerr << "Failed top open file for read: " << filename << endl;
