@@ -10,13 +10,14 @@ class ConnectedComponent {
         int noPixels;
         std::vector< std::pair<int, int> > coOrds;
     public:
-        ConnectedComponent();
         ConnectedComponent(int id);
-        ConnectedComponent(const ConnectedComponent & other);
-        ConnectedComponent(ConnectedComponent && other) noexcept;
-        ConnectedComponent & operator=(const ConnectedComponent & other);
-        ConnectedComponent & operator=(ConnectedComponent && other) noexcept;
-        ~ConnectedComponent();
+        ~ConnectedComponent() = default;
+
+        ConnectedComponent(const ConnectedComponent &other) = default;
+        ConnectedComponent& operator=(const ConnectedComponent &other) = default;
+
+        ConnectedComponent(ConnectedComponent &&other) noexcept = default;
+        ConnectedComponent& operator=(ConnectedComponent &&other) noexcept = default;
 
         void addPixel(int x, int y);
         int getId() const;
