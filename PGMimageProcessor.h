@@ -26,18 +26,16 @@ class PGMimageProcessor {
         you store in your container (after discarding undersized one) 
         must be returned.
         */
-
         int extractComponents(unsigned char threshold, int minValidSize);
 
         /* iterate - with an iterator - though your container of connected 
         components and filter out (remove) all the components which do not 
-        obey the size criteria, [minSize, maxSiz e ] passed as
+        obey the size criteria, [minSize, maxSize] passed as
         arguments. The number remaining after this operation should be
         returned. NOTE: minSize need not be the minValidSize above – you can 
         choose to keep ANY range of sizes after initial processing. These are 
         logically distinct operations and a user of your API may want this. 
         */
-
         int filterComponentsBySize(int minSize, int maxSize);
 
         /* create a new PGM file which contains all available components 
@@ -60,6 +58,7 @@ class PGMimageProcessor {
         print out to std::cout: component ID, number of pixels
         */
         void printComponentData(const ConnectedComponent & theComponent) const;
+        void readPGM(const string &filename);
 };
 
 #endif
