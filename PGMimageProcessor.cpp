@@ -2,6 +2,9 @@
 #include <sstream>
 #include <string>
 #include <iostream>
+#include <queue>
+#include <limits>
+#include <algorithm>
 
 #include "PGMimageProcessor.h"
 
@@ -13,7 +16,16 @@ PGMimageProcessor::PGMimageProcessor(const std::string &filename)
 }
 
 PGMimageProcessor::PGMimageProcessor(const PGMimageProcessor &other)
-{
+    : width(other.width), height(other.height), maxVal(other.maxVal) {
+        if (other.imageData) {
+            // logic to create deep copy
+        } else {
+            imageData = nullptr;
+        }
+
+        for (const auto& component : other.components) {
+            components.push_back(make_unique<ConnectedComponent>(*component));
+        }
 }
 
 PGMimageProcessor::PGMimageProcessor(PGMimageProcessor &&other) noexcept
@@ -25,12 +37,12 @@ PGMimageProcessor::PGMimageProcessor(PGMimageProcessor &&other) noexcept
         other.maxVal = 0;
 }
 
-PGMimageProcessor &PGMimageProcessor::operator=(const PGMimageProcessor &other)
+PGMimageProcessor& PGMimageProcessor::operator=(const PGMimageProcessor &other)
 {
     // TODO: insert return statement here
 }
 
-PGMimageProcessor &PGMimageProcessor::operator=(PGMimageProcessor &&other) noexcept
+PGMimageProcessor& PGMimageProcessor::operator=(PGMimageProcessor &&other) noexcept
 {
     // TODO: insert return statement here
 }
