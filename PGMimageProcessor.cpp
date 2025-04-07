@@ -18,7 +18,11 @@ PGMimageProcessor::PGMimageProcessor(const std::string &filename)
 PGMimageProcessor::PGMimageProcessor(const PGMimageProcessor &other)
     : width(other.width), height(other.height), maxVal(other.maxVal) {
         if (other.imageData) {
-            // logic to create deep copy
+            imageData = new unsigned char*[height];
+            for (int i=0; i<height; i++) {
+                imageData[i] = new unsigned char[width];
+                memcpy(imageData[i], other.imageData[i], width);
+            }
         } else {
             imageData = nullptr;
         }
