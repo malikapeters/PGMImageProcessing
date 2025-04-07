@@ -14,7 +14,11 @@ class PGMimageProcessor {
         std::vector< std::unique_ptr<ConnectedComponent>> components;
     public:
 
-    PGMimageProcessor();
+    PGMimageProcessor(const std::string & filename);
+    PGMimageProcessor(const PGMimageProcessor & other);
+    PGMimageProcessor(PGMimageProcessor && other) noexcept;
+    PGMimageProcessor & operator=(const PGMimageProcessor & other);
+    PGMimageProcessor & operator=(PGMimageProcessor && other) noexcept;
     ~PGMimageProcessor();
 
     /* process the input image to extract all the connected components,
