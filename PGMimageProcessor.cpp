@@ -115,6 +115,11 @@ PGMimageProcessor& PGMimageProcessor::operator=(PGMimageProcessor &&other) noexc
     return *this;
 }
 
+void PGMimageProcessor::findConnectedComponent(unsigned char **image, int x, int y, ConnectedComponent &component)
+{
+    //incomplete
+}
+
 int PGMimageProcessor::extractComponents(unsigned char threshold, int minValidSize)
 {
     // incomplete
