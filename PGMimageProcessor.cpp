@@ -63,21 +63,31 @@ bool PGMimageProcessor::writeComponents(const std::string &outFileName)
 
 int PGMimageProcessor::getComponentCount(void) const
 {
-    return 0;
+    return components.size();
 }
 
 int PGMimageProcessor::getLargestSize(void) const
 {
-    return 0;
+    if (components.empty()) {
+        return 0;
+    }
+
+    // get biggest component
 }
 
 int PGMimageProcessor::getSmallestSize(void) const
 {
-    return 0;
+    if (components.empty()) {
+        return 0;
+    }
+
+    // get smallest component
 }
 
 void PGMimageProcessor::printComponentData(const ConnectedComponent &theComponent) const
 {
+    cout << "Component ID: " << theComponent.getId() <<
+        ", Number of Pixels: " << theComponent.getSize() << endl;
 }
 
 void PGMimageProcessor::readPGM(const string & filename){
