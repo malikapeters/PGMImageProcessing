@@ -12,13 +12,16 @@ class PGMimageProcessor {
         int width, height;
         int maxVal;
         std::vector< std::unique_ptr<ConnectedComponent>> components;
+
     public:
         PGMimageProcessor(const std::string & filename);
-        PGMimageProcessor(const PGMimageProcessor & other);
-        PGMimageProcessor(PGMimageProcessor && other) noexcept;
-        PGMimageProcessor & operator=(const PGMimageProcessor & other);
-        PGMimageProcessor & operator=(PGMimageProcessor && other) noexcept;
         ~PGMimageProcessor();
+
+        PGMimageProcessor(const PGMimageProcessor & other);
+        PGMimageProcessor & operator=(const PGMimageProcessor & other);
+
+        PGMimageProcessor(PGMimageProcessor && other) noexcept;
+        PGMimageProcessor & operator=(PGMimageProcessor && other) noexcept;
 
         /* process the input image to extract all the connected components,
         based on the supplied threshold (0...255) and excluding any components 
@@ -58,6 +61,7 @@ class PGMimageProcessor {
         print out to std::cout: component ID, number of pixels
         */
         void printComponentData(const ConnectedComponent & theComponent) const;
+        
         void readPGM(const string &filename);
 };
 
