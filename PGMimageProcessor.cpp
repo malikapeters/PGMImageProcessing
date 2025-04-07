@@ -141,7 +141,12 @@ int PGMimageProcessor::getLargestSize(void) const
         return 0;
     }
 
-    // get biggest component
+    auto maxElement = std::max_element(components.begin(), components.end(),
+        [](const auto& a, const auto& b) {
+            return a->getSize() < b->getSize();
+        });
+    
+    return (*maxElement)->getSize();
 }
 
 int PGMimageProcessor::getSmallestSize(void) const
@@ -150,7 +155,12 @@ int PGMimageProcessor::getSmallestSize(void) const
         return 0;
     }
 
-    // get smallest component
+    auto minElement = std::min_element(components.begin(), components.end(),
+        [](const auto& a, const auto& b) {
+            return a->getSize() < b->getSize();
+        });
+    
+    return (*minElement)->getSize();
 }
 
 void PGMimageProcessor::printComponentData(const ConnectedComponent &theComponent) const
