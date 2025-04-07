@@ -15,6 +15,17 @@ PGMimageProcessor::PGMimageProcessor(const std::string &filename)
         readPGM(filename);
 }
 
+PGMimageProcessor::~PGMimageProcessor()
+{
+    if (imageData) {
+        for (int i=0; i<height; i++) {
+            delete[] imageData[i];
+        }
+        delete[] imageData;
+        imageData = nullptr;
+    }
+}
+
 PGMimageProcessor::PGMimageProcessor(const PGMimageProcessor &other)
     : width(other.width), height(other.height), maxVal(other.maxVal) {
         if (other.imageData) {
@@ -43,23 +54,65 @@ PGMimageProcessor::PGMimageProcessor(PGMimageProcessor &&other) noexcept
 
 PGMimageProcessor& PGMimageProcessor::operator=(const PGMimageProcessor &other)
 {
-    // TODO: insert return statement here
+    if (this != &other) {
+        // Clean up existing resources
+        if (imageData) {
+            for (int i = 0; i < height; i++) {
+                delete[] imageData[i];
+            }
+            delete[] imageData;
+        }
+        
+        // Copy from other
+        width = other.width;
+        height = other.height;
+        maxVal = other.maxVal;
+        
+        // Deep copy of image data
+        if (other.imageData) {
+            imageData = new unsigned char*[height];
+            for (int i = 0; i < height; i++) {
+                imageData[i] = new unsigned char[width];
+                memcpy(imageData[i], other.imageData[i], width);
+            }
+        } else {
+            imageData = nullptr;
+        }
+        
+        // Deep copy of components
+        components.clear();
+        for (const auto& component : other.components) {
+            components.push_back(make_unique<ConnectedComponent>(*component));
+        }
+    }
+    return *this;
 }
 
 PGMimageProcessor& PGMimageProcessor::operator=(PGMimageProcessor &&other) noexcept
 {
-    // TODO: insert return statement here
-}
-
-PGMimageProcessor::~PGMimageProcessor()
-{
-    if (imageData) {
-        for (int i=0; i<height; i++) {
-            delete[] imageData[i];
+    if (this != &other) {
+        // Clean up existing resources
+        if (imageData) {
+            for (int i = 0; i < height; i++) {
+                delete[] imageData[i];
+            }
+            delete[] imageData;
         }
-        delete[] imageData;
-        imageData = nullptr;
+        
+        // Move from other
+        imageData = other.imageData;
+        width = other.width;
+        height = other.height;
+        maxVal = other.maxVal;
+        components = std::move(other.components);
+        
+        // Set other's pointers to null
+        other.imageData = nullptr;
+        other.width = 0;
+        other.height = 0;
+        other.maxVal = 0;
     }
+    return *this;
 }
 
 int PGMimageProcessor::extractComponents(unsigned char threshold, int minValidSize)
