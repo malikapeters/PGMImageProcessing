@@ -201,7 +201,7 @@ int PGMimageProcessor::filterComponentsBySize(int minSize, int maxSize)
 {
     auto newEnd = std::remove_if(components.begin(), components.end(),
         [minSize, maxSize](const auto& component) {
-            int size = component->getPixelCount();
+            int size = component->getSize();
             return size < minSize || size > maxSize;
         });
     
@@ -252,9 +252,21 @@ bool PGMimageProcessor::writeComponents(const std::string &outFileName)
     ofs << width << " " << height << "\n";
     ofs << 255 << "\n";
     
-    // Write binary data
+    // Write binary data row by row
     for (int i = 0; i < height; i++) {
         ofs.write(reinterpret_cast<char*>(outputImage[i]), width);
+        
+        if (ofs.fail()) {
+            cerr << "Error writing image data to file: " << outFileName << endl;
+            
+            // Clean up
+            for (int i = 0; i < height; i++) {
+                delete[] outputImage[i];
+            }
+            delete[] outputImage;
+            
+            return false;
+        }
     }
     
     // Clean up
@@ -305,7 +317,7 @@ void PGMimageProcessor::printComponentData(const ConnectedComponent &theComponen
         ", Number of Pixels: " << theComponent.getSize() << endl;
 }
 
-void PGMimageProcessor::readPGM(const string& filename)
+void PGMimageProcessor::readPGM(const std::string& filename)
 {
     ifstream ifs(filename, ios::binary);
     if (!ifs){

@@ -8,7 +8,7 @@ class ConnectedComponent {
     private:
         int id;
         int noPixels;
-        std::vector< std::pair<int, int> > coOrds;
+        std::vector< std::pair<int, int> > pixels;
     public:
         ConnectedComponent(int id);
         ~ConnectedComponent() = default;

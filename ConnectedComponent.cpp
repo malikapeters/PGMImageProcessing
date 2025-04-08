@@ -5,7 +5,7 @@ ConnectedComponent::ConnectedComponent(int id)
 
 void ConnectedComponent::addPixel(int x, int y)
 {
-    coOrds.push_back(std::make_pair(x, y));
+    pixels.push_back(std::make_pair(x, y));
     noPixels++;
 }
 
@@ -21,5 +21,5 @@ int ConnectedComponent::getSize() const
 
 const std::vector<std::pair<int, int>> &ConnectedComponent::getPixels() const
 {
-    return coOrds;
+    return pixels;
 }

@@ -64,7 +64,7 @@ class PGMimageProcessor {
         */
         void printComponentData(const ConnectedComponent & theComponent) const;
         
-        void readPGM(const string& filename);
+        void readPGM(const std::string& filename);
 };
 
 #endif
