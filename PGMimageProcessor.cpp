@@ -1,13 +1,8 @@
-#include <fstream>
-#include <sstream>
-#include <string>
-#include <iostream>
 #include <queue>
 #include <limits>
 #include <algorithm>
 
 #include "PGMimageProcessor.h"
-#include <string.h>
 
 using namespace std;
 
