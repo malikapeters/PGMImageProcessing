@@ -15,13 +15,13 @@ class PGMimageProcessor {
 
     public:
         PGMimageProcessor(const std::string & filename);
-        ~PGMimageProcessor();
+        ~PGMimageProcessor() = default;
 
-        PGMimageProcessor(const PGMimageProcessor & other);
-        PGMimageProcessor & operator=(const PGMimageProcessor & other);
+        PGMimageProcessor(const PGMimageProcessor & other) = delete;
+        PGMimageProcessor & operator=(const PGMimageProcessor & other) = delete;
 
-        PGMimageProcessor(PGMimageProcessor && other) noexcept;
-        PGMimageProcessor & operator=(PGMimageProcessor && other) noexcept;
+        PGMimageProcessor(PGMimageProcessor && other) noexcept = default;
+        PGMimageProcessor & operator=(PGMimageProcessor && other) noexcept = default;
 
         void findConnectedComponent(unsigned char **image, int x, int y, ConnectedComponent &component);
 
