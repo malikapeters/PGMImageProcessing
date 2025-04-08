@@ -7,7 +7,6 @@
 class ConnectedComponent {
     private:
         int id;
-        int noPixels;
         std::vector< std::pair<int, int> > pixels;
     public:
         ConnectedComponent(int id);
@@ -19,10 +18,12 @@ class ConnectedComponent {
         ConnectedComponent(ConnectedComponent &&other) noexcept = default;
         ConnectedComponent& operator=(ConnectedComponent &&other) noexcept = default;
 
-        void addPixel(int x, int y);
-        int getId() const;
-        int getSize() const;
-        const std::vector< std::pair<int, int>> & getPixels() const;
+        void addPixel(int x, int y) {
+            pixels.push_back(std::make_pair(x, y));
+        }
+        int getId() const { return id; };
+        int getSize() const { return pixels.size(); };
+        const std::vector< std::pair<int, int>> & getPixels() const { return pixels; };
 };
 
 #endif

@@ -5,32 +5,22 @@
 #include <string>
 #include <memory>
 #include "ConnectedComponent.h"
+#include "PGMimage.h"
 
 class PGMimageProcessor {
     private:
-        unsigned char ** imageData;
-        int width, height;
-        int maxVal;
-        std::vector< std::unique_ptr<ConnectedComponent>> components;
-
+        PGMimage pgmImage;             // Use PGMimage class instead of raw buffer
+        int width, height;             // Keep dimensions for convenience
+        std::vector<std::unique_ptr<ConnectedComponent>> components;
+    
+        // Helper method to find a connected component starting at (x,y)
+        void findConnectedComponent(unsigned char *image, int x, int y, ConnectedComponent &component);
+    
     public:
-        PGMimageProcessor(const std::string & filename);
-        ~PGMimageProcessor() = default;
-
-        PGMimageProcessor(const PGMimageProcessor & other) = delete;
-        PGMimageProcessor & operator=(const PGMimageProcessor & other) = delete;
-
-        PGMimageProcessor(PGMimageProcessor && other) noexcept = default;
-        PGMimageProcessor & operator=(PGMimageProcessor && other) noexcept = default;
-
-        void findConnectedComponent(unsigned char **image, int x, int y, ConnectedComponent &component);
-
-        /* process the input image to extract all the connected components,
-        based on the supplied threshold (0...255) and excluding any components 
-        of less than the minValidSize. The final number of components that
-        you store in your container (after discarding undersized one) 
-        must be returned.
-        */
+        // Constructor takes a filename and reads the image
+        PGMimageProcessor(const std::string &filename);
+        
+        // Extract connected components from the image
         int extractComponents(unsigned char threshold, int minValidSize);
 
         /* iterate - with an iterator - though your container of connected 
@@ -62,9 +52,7 @@ class PGMimageProcessor {
         see ConnectedComponent class;
         print out to std::cout: component ID, number of pixels
         */
-        void printComponentData(const ConnectedComponent & theComponent) const;
-        
-        void readPGM(const std::string& filename);
-};
-
-#endif
+        void printComponentData(const ConnectedComponent &theComponent) const;
+    };
+    
+    #endif
