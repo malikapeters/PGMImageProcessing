@@ -53,6 +53,9 @@ class PGMimageProcessor {
         print out to std::cout: component ID, number of pixels
         */
         void printComponentData(const ConnectedComponent &theComponent) const;
+
+        const std::vector<std::unique_ptr<ConnectedComponent>>& getComponents() const {return components;}
+        
     };
     
     #endif
