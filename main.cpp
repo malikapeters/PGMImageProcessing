@@ -63,5 +63,46 @@ int main(int argc, char * argv[]){
         }
     }
 
+    try {
+        // Initialize the processor with the input file
+        cout << "Processing image: " << inputFile << endl;
+        PGMimageProcessor processor(inputFile);
+        
+        // Extract components
+        cout << "Extracting components with threshold=" << (int)threshold 
+             << " and minimum size=" << minSize << "..." << endl;
+        int count = processor.extractComponents(threshold, minSize);
+        cout << "Extracted " << count << " components" << endl;
+        
+        // Filter components if requested
+        if (doFilter && count > 0) {
+            cout << "Filtering components with size range [" << minFilter << ", " << maxFilter << "]..." << endl;
+            count = processor.filterComponentsBySize(minFilter, maxFilter);
+            cout << "After filtering: " << count << " components remain" << endl;
+        }
+        
+        // Print component information if requested
+        if (printInfo && count > 0) {
+            cout << "\nComponent Information:" << endl;
+            cout << "Total components: " << processor.getComponentCount() << endl;
+            cout << "Smallest component size: " << processor.getSmallestSize() << " pixels" << endl;
+            cout << "Largest component size: " << processor.getLargestSize() << " pixels" << endl;
+        }
+        
+        // Output the processed image if requested
+        if (doOutput && count > 0) {
+            cout << "Writing processed image to: " << outputFile << endl;
+            if (processor.writeComponents(outputFile)) {
+                cout << "Successfully wrote output image" << endl;
+            } else {
+                cerr << "Failed to write output image" << endl;
+            }
+        }
+        
+    } catch (const exception& e) {
+        cerr << "Error: " << e.what() << endl;
+        return 1;
+    }
+
     return 0;
 }
