@@ -211,8 +211,13 @@ int PGMimageProcessor::filterComponentsBySize(int minSize, int maxSize)
 
 bool PGMimageProcessor::writeComponents(const std::string &outFileName)
 {
-    if (components.empty() || width == 0 || height == 0) {
-        cerr << "No components or invalid image dimensions" << endl;
+    if (components.empty()) {
+        cerr << "No components to write - component list is empty" << endl;
+        return false;
+    }
+    
+    if (width == 0 || height == 0) {
+        cerr << "Invalid image dimensions: width=" << width << ", height=" << height << endl;
         return false;
     }
     
